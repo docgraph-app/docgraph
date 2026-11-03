@@ -118,5 +118,5 @@ The source lives elsewhere, but bugs and ideas are tracked here in the open.
 ## Licence
 
 DocGraph is **free to use** but is not open source. Downloads here are covered
-by the licence included with the app. The plugin SDK, registry, and example
-plugins are MIT.
+by the licence included with the app. The plugin SDK, registry, example
+plugins and the Claude Code plugin ([`docgraph/`](docgraph/LICENSE)) are MIT.
