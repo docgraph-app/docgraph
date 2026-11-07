@@ -1,0 +1,37 @@
+{
+  "id": "needs-attention",
+  "name": "Pages missing something",
+  "table": "",
+  "source": "vault_health",
+  "filters": [
+    {
+      "column": "kind",
+      "op": "not_equals",
+      "value": "orphan"
+    },
+    {
+      "column": "path",
+      "op": "not_contains",
+      "value": "Templates/"
+    }
+  ],
+  "match_mode": "all",
+  "sort": [
+    {
+      "column": "kind",
+      "descending": false
+    }
+  ],
+  "select": [
+    "kind",
+    "note",
+    "detail",
+    "suggestion"
+  ],
+  "limit": 20,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

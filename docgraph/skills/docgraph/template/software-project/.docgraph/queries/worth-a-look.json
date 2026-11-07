@@ -1,0 +1,16 @@
+{
+  "id": "worth-a-look",
+  "name": "Worth a look",
+  "table": "",
+  "source": "insights",
+  "filters": [],
+  "match_mode": "all",
+  "sort": [{ "column": "score", "descending": true }],
+  "select": ["kind", "note", "detail"],
+  "limit": 10,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

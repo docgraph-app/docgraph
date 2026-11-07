@@ -1,0 +1,16 @@
+{
+  "id": "roadmap-epics",
+  "name": "Roadmap epics",
+  "table": "",
+  "source": "pages",
+  "filters": [{ "column": "type", "op": "equals", "value": "epic" }],
+  "match_mode": "all",
+  "sort": [{ "column": "start", "descending": false }],
+  "select": ["title", "status", "start", "end", "owner", "note"],
+  "limit": null,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

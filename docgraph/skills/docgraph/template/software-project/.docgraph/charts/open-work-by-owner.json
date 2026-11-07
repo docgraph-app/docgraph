@@ -1,0 +1,8 @@
+{
+  "id": "open-work-by-owner",
+  "title": "Open work by owner",
+  "kind": "bar",
+  "source": { "type": "query", "id": "work-per-owner" },
+  "encoding": { "x": "Assignees", "y": "Tasks" },
+  "display": { "legend": false }
+}

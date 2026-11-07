@@ -1,0 +1,16 @@
+{
+  "id": "work-per-owner",
+  "name": "Open work by owner",
+  "table": "",
+  "source": "tasks",
+  "filters": [{ "column": "done", "op": "equals", "value": false }],
+  "match_mode": "all",
+  "sort": [{ "column": "Tasks", "descending": true }],
+  "select": [],
+  "limit": null,
+  "joins": [],
+  "group_by": "assignees",
+  "aggregates": [{ "func": "count", "column": null, "label": "Tasks" }],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

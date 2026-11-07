@@ -1,0 +1,8 @@
+{
+  "id": "roadmap-gantt",
+  "title": "Roadmap",
+  "kind": "gantt",
+  "source": { "type": "query", "id": "roadmap-epics" },
+  "encoding": { "x": "Title", "start": "start", "end": "end", "series": "status" },
+  "display": { "legend": true }
+}

@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "types": {
+    "adr": {
+      "extends": "decision",
+      "required": [
+        "status"
+      ],
+      "optional": [
+        "date",
+        "owner",
+        "project",
+        "follow-up"
+      ],
+      "icon": "scale",
+      "choices": {
+        "status": [
+          "proposed",
+          "accepted",
+          "superseded",
+          "rejected"
+        ]
+      }
+    },
+    "epic": {
+      "required": [
+        "status",
+        "start",
+        "end"
+      ],
+      "optional": [
+        "quarter",
+        "owner",
+        "project"
+      ],
+      "icon": "flag",
+      "choices": {
+        "status": [
+          "planned",
+          "in-progress",
+          "done",
+          "cancelled"
+        ]
+      }
+    },
+    "feature": {
+      "required": [
+        "status"
+      ],
+      "optional": [
+        "owner",
+        "project"
+      ],
+      "icon": "puzzle",
+      "choices": {
+        "status": [
+          "planned",
+          "in-progress",
+          "done",
+          "cancelled"
+        ]
+      }
+    },
+    "spec": {
+      "optional": [
+        "status",
+        "owner",
+        "project"
+      ],
+      "icon": "file-text",
+      "choices": {
+        "status": [
+          "draft",
+          "in-review",
+          "approved"
+        ]
+      }
+    },
+    "persona": {
+      "optional": [
+        "project"
+      ],
+      "icon": "user-round"
+    },
+    "release": {
+      "optional": [
+        "date",
+        "version",
+        "status",
+        "project"
+      ],
+      "icon": "rocket",
+      "choices": {
+        "status": [
+          "planned",
+          "shipped"
+        ]
+      }
+    },
+    "session": {
+      "optional": [
+        "date",
+        "project"
+      ],
+      "icon": "history"
+    },
+    "prototype": {
+      "optional": [
+        "status",
+        "project"
+      ],
+      "icon": "layout-template",
+      "choices": {
+        "status": [
+          "draft",
+          "reviewed"
+        ]
+      }
+    },
+    "service": {
+      "required": [
+        "service"
+      ],
+      "optional": [
+        "owner",
+        "project"
+      ],
+      "icon": "server"
+    },
+    "vendor": {
+      "required": [
+        "vendor"
+      ],
+      "optional": [
+        "owner",
+        "project"
+      ],
+      "icon": "store"
+    }
+  },
+  "entities": {
+    "team": {
+      "aliases_rule": "aliases",
+      "merge_threshold": 0.9
+    },
+    "service": {
+      "aliases_rule": "aliases",
+      "merge_threshold": 0.9
+    },
+    "vendor": {
+      "aliases_rule": "aliases",
+      "merge_threshold": 0.9
+    }
+  },
+  "relations": {
+    "implements": {
+      "inverse": "implemented-by",
+      "weight": 1.0,
+      "class": "link"
+    },
+    "released-in": {
+      "inverse": "includes",
+      "weight": 1.0,
+      "class": "link"
+    }
+  },
+  "properties": {
+    "quarter": {
+      "type": "text"
+    },
+    "version": {
+      "type": "text"
+    },
+    "example": {
+      "type": "bool"
+    },
+    "start": {
+      "type": "date"
+    },
+    "end": {
+      "type": "date"
+    },
+    "date": {
+      "type": "date"
+    }
+  },
+  "rules": []
+}

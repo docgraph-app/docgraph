@@ -1,0 +1,16 @@
+{
+  "id": "follow-ups-open",
+  "name": "Open follow-ups",
+  "table": "",
+  "source": "follow_ups",
+  "filters": [{ "column": "bucket", "op": "not_equals", "value": "done" }],
+  "match_mode": "all",
+  "sort": [{ "column": "when", "descending": false }],
+  "select": ["text", "when", "with", "note"],
+  "limit": 30,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

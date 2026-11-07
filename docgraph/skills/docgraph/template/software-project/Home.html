@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Home</title>
+  </head>
+  <body>
+    <h1>Home</h1>
+    <p>The dashboard for <a href="Project.html" rel="parent">this project</a>. Every block below is live: it is read from the pages, so nothing here is typed twice.</p>
+
+    <h2>Roadmap</h2>
+    <div data-docgraph-chart="roadmap-gantt"></div>
+    <div data-docgraph-query="roadmap-epics"></div>
+
+    <h2>Decisions</h2>
+    <div data-docgraph-properties='{"where":{"type":"adr"},"columns":["status","date","owner","follow-up"],"title":"ADRs"}'></div>
+
+    <h2>Work</h2>
+    <h3>Due this week</h3>
+    <div data-docgraph-query="due-this-week"></div>
+    <h3>All open tasks</h3>
+    <div data-docgraph-query="open-tasks"></div>
+    <div data-docgraph-chart="open-work-by-owner"></div>
+
+    <h2>Follow-ups</h2>
+    <div data-docgraph-query="follow-ups-open"></div>
+
+    <h2>Architecture</h2>
+    <div data-docgraph-flow="Boards/Architecture.wb"></div>
+
+    <h2>Latest sessions</h2>
+    <div data-docgraph-query="latest-sessions"></div>
+
+    <h2>Needs attention</h2>
+    <div data-docgraph-query="needs-attention"></div>
+    <div data-docgraph-query="worth-a-look"></div>
+
+    <h2>Example pages</h2>
+    <p>The pages listed here came with the template. They show how an ADR, an epic, a spec, a persona, a release note and a session log connect. Delete them once your own pages exist.</p>
+    <div data-docgraph-query="example-pages"></div>
+  </body>
+</html>

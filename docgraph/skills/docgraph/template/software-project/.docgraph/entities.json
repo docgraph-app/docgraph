@@ -1,0 +1,7 @@
+{
+  "service": {
+    "names": [
+      "health-api"
+    ]
+  }
+}

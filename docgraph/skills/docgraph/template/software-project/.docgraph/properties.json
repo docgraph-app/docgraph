@@ -1,0 +1,11 @@
+{
+  "Project.html": {"type": "project", "status": "active"},
+  "ADRs/0001 Record decisions as ADRs.md": {"type": "adr", "status": "accepted", "date": "2026-11-06", "owner": "maya", "project": "Project", "follow-up": "2026-12-06", "example": true},
+  "Roadmap/First release.html": {"type": "epic", "status": "in-progress", "start": "2026-11-06", "end": "2026-11-24", "quarter": "2026-Q4", "owner": "maya", "project": "Project", "example": true},
+  "Engineering/Health endpoint.md": {"type": "spec", "status": "draft", "owner": "maya", "project": "Project", "example": true},
+  "Product/Solo maintainer.md": {"type": "persona", "project": "Project", "example": true},
+  "Roadmap/Release 0-1-0.md": {"type": "release", "status": "planned", "date": "2026-11-24", "version": "0.1.0", "project": "Project", "example": true},
+  "Sessions/2026-11-06 Project docs set up.md": {"type": "session", "date": "2026-11-06", "project": "Project", "example": true},
+  "People/Claude.md": {"type": "person", "person": "claude"},
+  "People/Maya.md": {"type": "person", "person": "maya", "example": true}
+}

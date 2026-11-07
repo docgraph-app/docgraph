@@ -1,0 +1,17 @@
+{
+  "type": "docgraph.flow",
+  "version": 1,
+  "nodes": [
+    { "id": "user", "type": "infra", "position": { "x": 0, "y": 0 }, "data": { "label": "User", "kind": "users", "style": "tile" } },
+    { "id": "health", "type": "infra", "position": { "x": 260, "y": 0 }, "data": { "label": "health-api", "kind": "service", "style": "tile" } },
+    { "id": "db", "type": "infra", "position": { "x": 520, "y": 0 }, "data": { "label": "Database", "kind": "database", "style": "tile" } },
+    { "id": "spec", "type": "noteLink", "position": { "x": 260, "y": 180 }, "data": { "label": "Health endpoint", "link": "Engineering/Health endpoint.md" } },
+    { "id": "epic", "type": "noteLink", "position": { "x": 0, "y": 180 }, "data": { "label": "First release", "link": "Roadmap/First release.html" } },
+    { "id": "adr1", "type": "noteLink", "position": { "x": 520, "y": 180 }, "data": { "label": "ADR 0001", "link": "ADRs/0001 Record decisions as ADRs.md" } }
+  ],
+  "edges": [
+    { "id": "e1", "source": "user", "target": "health", "sourceHandle": "r", "targetHandle": "l", "type": "smoothstep", "markerEnd": { "type": "arrowclosed" }, "label": "GET /health" },
+    { "id": "e2", "source": "health", "target": "db", "sourceHandle": "r", "targetHandle": "l", "type": "smoothstep", "markerEnd": { "type": "arrowclosed" }, "label": "ping" }
+  ],
+  "viewport": { "x": 100, "y": 60, "zoom": 1 }
+}

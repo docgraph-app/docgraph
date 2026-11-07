@@ -1,0 +1,16 @@
+{
+  "id": "due-this-week",
+  "name": "Due this week",
+  "table": "",
+  "source": "tasks",
+  "filters": [{ "column": "done", "op": "equals", "value": false }, { "column": "due", "op": "gte", "value": "@today" }, { "column": "due", "op": "lte", "value": "@today+7d" }],
+  "match_mode": "all",
+  "sort": [{ "column": "due", "descending": false }],
+  "select": ["task", "assignees", "due", "note"],
+  "limit": 20,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

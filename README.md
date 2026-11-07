@@ -65,24 +65,29 @@ Every release is listed at
 ## Use DocGraph from Claude Code
 
 This repository is also a Claude Code plugin marketplace. The `docgraph`
-plugin connects Claude Code to DocGraph's local MCP server and adds a
-`/docgraph` skill that draws ERDs, architecture and flow diagrams on a
-whiteboard, or reads and writes your notes:
+plugin is one skill plus the connection to DocGraph's local MCP server.
+Tell Claude that your project's documentation is a DocGraph vault and ask
+in plain words — it adopts the documentation you already have (README, ADRs
+in any format, a changelog, a roadmap) by adding only the `.docgraph/`
+sidecar, writes typed and linked pages, tracks the work as tasks and
+follow-ups, draws ERDs and architecture boards from your code, and checks
+its own work.
 
-```
-/docgraph create an ERD for the database in ~/work/shop
-```
+1. In Claude Code: `/plugin marketplace add docgraph-app/docgraph`, then
+   `/plugin install docgraph@docgraph`.
+2. Add one line to your repository's `CLAUDE.md`:
+   `The documentation in docs/ is a DocGraph vault; use the docgraph skill to read, write, review and track it.`
+3. Ask: *set up our docs*, *write an ADR for…*, *what did we decide
+   about…*, *what is due this week*, *draw the architecture*.
 
-1. In DocGraph: **Settings → Connections → Agents & MCP**, enable the server and copy the token.
-2. `export DOCGRAPH_MCP_TOKEN="<token>"` in your shell profile.
-3. In Claude Code: `/plugin marketplace add docgraph-app/docgraph`, then
-   `/plugin install docgraph@docgraph`, and restart Claude Code.
+For the live connection (search, queries, page validation and boards
+through the running app), turn the MCP server on in **Settings →
+Connections → Agents & MCP**, copy the token, `export
+DOCGRAPH_MCP_TOKEN="<token>"` in your shell profile and restart Claude Code.
+Every write then asks for your approval inside DocGraph.
 
-Every write the agent makes is confirmed inside DocGraph first. Details in
-[docgraph/README.md](docgraph/README.md) and at
-[docs.docgraph.app/ai/mcp](https://docs.docgraph.app/ai/mcp/).
-
-## Plugins
+Full guide: [DocGraph with Claude Code](https://docs.docgraph.app/ai/claude-code/).
+The plugin's own README is in [`docgraph/`](docgraph/README.md).
 
 Third-party plugins are **coming in a later release**. The graph, Vault Map and
 Problems panels are built in today.

@@ -1,0 +1,16 @@
+{
+  "id": "latest-sessions",
+  "name": "Latest sessions",
+  "table": "",
+  "source": "properties",
+  "filters": [{ "column": "key", "op": "equals", "value": "type" }, { "column": "value", "op": "equals", "value": "session" }],
+  "match_mode": "all",
+  "sort": [{ "column": "page_date", "descending": true }],
+  "select": ["note", "page_date"],
+  "limit": 5,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

@@ -1,0 +1,16 @@
+{
+  "id": "example-pages",
+  "name": "Example pages from the template",
+  "table": "",
+  "source": "properties",
+  "filters": [{ "column": "key", "op": "equals", "value": "example" }],
+  "match_mode": "all",
+  "sort": [{ "column": "path", "descending": false }],
+  "select": ["note", "types"],
+  "limit": 20,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

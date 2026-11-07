@@ -1,0 +1,32 @@
+{
+  "id": "open-tasks",
+  "name": "Open tasks",
+  "table": "",
+  "source": "tasks",
+  "filters": [
+    {
+      "column": "done",
+      "op": "equals",
+      "value": false
+    }
+  ],
+  "match_mode": "all",
+  "sort": [
+    {
+      "column": "due",
+      "descending": false
+    }
+  ],
+  "select": [
+    "task",
+    "assignees",
+    "due",
+    "note"
+  ],
+  "limit": 50,
+  "joins": [],
+  "group_by": null,
+  "aggregates": [],
+  "created_at_ms": 1793923200000,
+  "updated_at_ms": 1793923200000
+}

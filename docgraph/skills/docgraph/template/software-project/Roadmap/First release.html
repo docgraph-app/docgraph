@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>First release</title>
+  </head>
+  <body>
+    <h1>First release</h1>
+    <p>Example epic. Part of <a href="../Project.html" rel="parent">the project</a>, owned by @maya, shipping in <a href="Release%200-1-0.md" rel="released-in">Release 0.1.0</a>. It follows <a href="../ADRs/0001%20Record%20decisions%20as%20ADRs.md" rel="depends-on">ADR 0001</a> and is built for the <a href="../Product/Solo%20maintainer.md" rel="related">solo maintainer</a>.</p>
+
+    <h2>Goal</h2>
+    <p>A user can install the service, start it and see that it is healthy.</p>
+
+    <h2>Work</h2>
+    <ul>
+      <li data-docgraph-task="1" data-docgraph-p-status="done" data-docgraph-p-priority="high">Agree how decisions are recorded @maya due:@@2026-11-06</li>
+      <li data-docgraph-task="0" data-docgraph-p-status="in-progress" data-docgraph-p-priority="high" data-docgraph-p-estimate="2">Write the health endpoint spec @claude from:@maya due:@@2026-11-10</li>
+      <li data-docgraph-task="0" data-docgraph-p-status="blocked" data-docgraph-p-blocked-by="Engineering/Health endpoint.md">Build the health service to the spec @maya due:@@2026-11-17</li>
+      <li data-docgraph-task="0" data-docgraph-p-status="todo">Write the install page of the user guide @claude from:@maya due:@@2026-11-20</li>
+    </ul>
+
+    <h2>Open questions</h2>
+    <p data-docgraph-p-status="blocked" data-docgraph-p-follow-up="2026-11-12" data-docgraph-p-follow-up-with="maya">Which platforms does 0.1.0 support? Waiting on @maya.</p>
+
+    <h2>Specs and features</h2>
+    <div data-docgraph-graph-query='{"direction":"in","rel":["implements","parent"],"title":"Implements this epic"}'></div>
+  </body>
+</html>

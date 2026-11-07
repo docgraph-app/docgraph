@@ -1,10 +1,22 @@
 {
   "name": "docgraph",
-  "version": "0.1.0",
-  "description": "Drive your DocGraph vault from Claude Code: /docgraph draws ERDs, architecture and flow diagrams on a whiteboard, or reads and writes notes, through DocGraph's local MCP server.",
-  "author": { "name": "DocGraph", "email": "developer@docgraph.app" },
+  "version": "0.4.0",
+  "description": "Use DocGraph for your project's documentation from Claude Code: one skill that reads, writes, reviews and tracks a docs folder as a DocGraph vault (ADRs, specs, roadmaps, dashboards, whiteboards), plus the DocGraph MCP connection. Nothing to type: it loads from context.",
+  "author": {
+    "name": "DocGraph",
+    "email": "developer@docgraph.app"
+  },
   "homepage": "https://docs.docgraph.app/ai/mcp/",
   "repository": "https://github.com/docgraph-app/docgraph",
   "license": "MIT",
-  "keywords": ["docgraph", "mcp", "erd", "diagram", "whiteboard", "notes"]
+  "keywords": [
+    "docgraph",
+    "mcp",
+    "erd",
+    "diagram",
+    "whiteboard",
+    "notes",
+    "documentation",
+    "knowledge-graph"
+  ]
 }
