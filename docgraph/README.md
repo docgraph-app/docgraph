@@ -30,17 +30,25 @@ From then on there is nothing to type or run. Claude:
 
 ## Install
 
-1. In DocGraph: **Settings → AI → MCP**, enable the server, **Copy** the token.
-2. Put the token in your shell profile:
-   ```bash
-   export DOCGRAPH_MCP_TOKEN="<paste>"
-   ```
-3. In Claude Code:
+1. In DocGraph: **Settings → Connections → Agents & MCP**, turn the MCP server on.
+   The app writes its token to `~/.docgraph/mcp-token`; there is nothing to copy.
+2. In Claude Code:
    ```
    /plugin marketplace add docgraph-app/docgraph
    /plugin install docgraph@docgraph
    ```
-   Restart Claude Code so it picks up the environment variable.
+
+The plugin's `bin/docgraph-mcp-headers` reads the token file each time Claude
+Code connects, so a regenerated token is picked up on the next connect
+without a restart. A `DOCGRAPH_MCP_TOKEN` you exported for an older version
+of the plugin still wins over the file. The helper is a POSIX shell script:
+on Windows, export `DOCGRAPH_MCP_TOKEN` or register the server with
+`claude mcp add` (below).
+
+If you registered the server yourself earlier (`claude mcp add … docgraph`),
+Claude Code uses that entry and its pasted token, and the plugin's
+connection stays hidden. Run `claude mcp remove docgraph -s user` to switch
+to the plugin's, which follows token rotation on its own.
 
 Every write the agent makes is confirmed inside DocGraph before it lands.
 
@@ -89,7 +97,8 @@ integrations/claude-code/
   .claude-plugin/marketplace.json ← the marketplace (one plugin: docgraph)
   docgraph/
     .claude-plugin/plugin.json    ← plugin manifest
-    .mcp.json                     ← DocGraph MCP server (token from $DOCGRAPH_MCP_TOKEN)
+    .mcp.json                     ← DocGraph MCP server (headers from bin/docgraph-mcp-headers)
+    bin/docgraph-mcp-headers      ← prints the Authorization header from ~/.docgraph/mcp-token
     skills/docgraph/
       SKILL.md                    ← the one skill: adopt, start, write, read, track, check
       reference/*.md              ← syntax, file shapes, boards over MCP (loaded on demand)

@@ -75,8 +75,8 @@ Decided on @@2026-11-06 with @sam and @lena. Depends on
 > Old tokens stop working at cut-over.
 ```
 
-Only `tags`, `aliases`, `dir`, `ai` and relation keys with wikilink values
-are read from front matter. `type`, `status` and the rest go in
+Only `tags`, `aliases`, `dir`, `lang`, `ai`, `sticky` and relation keys whose
+values hold wikilinks, paths or Markdown links are read from front matter. `type`, `status` and the rest go in
 `properties.json`.
 
 ## `.docgraph/properties.json`
@@ -143,12 +143,38 @@ additions** is valid.
 - `types.<name>`: `required` and `optional` key lists, `extends`, `icon`
   (a Lucide icon name), `template`, and `choices` — the allowed values of a
   key on that type, e.g. `"choices": { "status": ["proposed", "accepted"] }`.
-  Declare them for any type whose `status` is not the task list.
+  Declare them for any type whose `status` is not the task list. Built in:
+  `document` (`draft`, `in-review`, `final`) — `"extends": "document"` gives a
+  spec or guide that lifecycle — and `decision` (`proposed`, `accepted`,
+  `rejected`, `superseded`).
+  `"orphan_ok": true` marks a type whose pages are reached through a query,
+  not a link (a session log listed on a hub): the orphan check skips them
+  and every type that `extends` it.
 - `relations.<name>`: `inverse`, `weight`, `class` (`"link"` for a relation
   written on links), optional `domain`, `range`, `max`.
 - `properties.<key>`: `type` (`text`, `number`, `date`, `bool`, `list`), and
   `range` — `person`, another kind, or `type:<note type>`. An unknown `type`
   value makes the **whole file** fall back to the built-in set.
+- `rules`: inference rules, each one to four `if` rows and one `then` row of
+  *thing · relation · thing*; `?name` stands for anything. A rule never
+  writes to a note: what it finds shows as an inferred fact.
+- `status_roles`: what a `status` value means, which sets its colour and
+  which notes count as unfinished. Five roles: `not-started`, `active`,
+  `waiting`, `finished`, `dropped` (`none` = neutral). Built in: `todo`,
+  `proposed` are not-started; `draft`, `in-progress`, `active` are active;
+  `blocked`, `on-hold`, `in-review` are waiting; `done`, `final`, `accepted`,
+  `published` are finished; `cancelled`, `rejected`, `superseded`,
+  `deprecated`, `archived` are dropped. When a type's `choices` use other
+  words, add them, lower-case: `"status_roles": { "reviewed": "waiting" }`.
+
+  ```json
+  { "name": "attends-means-works-on",
+    "if": [["?m", "type", "meeting"], ["?m", "attendees", "?p"], ["?m", "project", "?proj"]],
+    "then": ["?p", "works-on", "?proj"] }
+  ```
+
+  Every relation and key a rule names must be declared (`works-on` here is
+  one the vault added); `type` and `kind` always work.
 - Add vocabulary only with the user's agreement.
 
 ## `.docgraph/entities.json`

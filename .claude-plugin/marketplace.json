@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official DocGraph plugins for Claude Code",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
       "name": "docgraph",
       "source": "./docgraph",
       "description": "Use DocGraph for your project's documentation from Claude Code: one skill that reads, writes, reviews and tracks a docs folder as a DocGraph vault (ADRs, specs, roadmaps, dashboards, whiteboards), plus the DocGraph MCP connection. Nothing to type: it loads from context.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "productivity",
       "keywords": [
         "docgraph",

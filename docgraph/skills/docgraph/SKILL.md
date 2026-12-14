@@ -19,6 +19,7 @@ the matching thing:
 |---|---|
 | "Use DocGraph for our docs", "set up / organise the documentation" | §1: adopt what is there, or start a vault in an empty folder |
 | Write or change a document (an ADR, a spec, an epic, a guide, a release note…) | §2, then the connect pass (§5) |
+| Write a story, a novel, a script, a world (chapters, scenes, characters) | `reference/writing.md` with §2, then the connect pass (§5) |
 | "What is the status of…", "what did we decide about…", "review the docs" | §3 |
 | "Track this", "remind me", "what is open", "what is due" | §4 |
 | A whiteboard, an ERD, an architecture or flow diagram | `reference/boards.md` |
@@ -35,6 +36,7 @@ Load a reference file only when you need its syntax:
 | Data tables, saved queries, pattern queries, charts, Markdown fences | `reference/tables-queries-charts.md` |
 | Mermaid, whiteboards, sketches | `reference/diagrams.md` |
 | Drawing boards over MCP (ERD from code, architecture) | `reference/boards.md` |
+| A story, a book, a world: characters, chapters, scene order, prose blocks | `reference/writing.md` |
 | The HTML page skeleton and every `.docgraph/` file shape | `reference/file-shapes.md` |
 | Starting a vault in an empty folder; example pages to imitate | `template/start.md`, `template/software-project/` |
 | Adopting a repository's existing documentation | `template/adopt.md` |
@@ -87,13 +89,13 @@ Load a reference file only when you need its syntax:
 |---|---|---|
 | "This is a kind of thing" (an ADR, an epic, a persona) | Page property `type`, a type the ontology declares | both |
 | "This thing has a state, an owner, a date" | Page properties (`status`, `owner`, `start`, `end`, `date`) | both |
-| "This line has a state, an owner, an estimate" | Line property (`data-docgraph-p-status="blocked"`) | HTML only |
+| "This line has a state, an owner, an estimate" | Line property (`data-docgraph-p-status="blocked"`; Markdown: `{status=blocked}` at the line's end) | both |
 | "A needs B" / "A replaces B" / "A is part of B" / "A is based on B" | Typed link: `depends-on`, `supersedes`, `parent`, `source` | both |
 | "A and B belong together", no clearer word | Typed link `related`, or a plain link | both |
 | "This involves a person, team, service, vendor" | `@mention`, spelled as the vault already spells it | both |
-| "This is a fact about that person or thing, not about this page" | Statement line (`subject` + a declared relation or key) | HTML only |
+| "This is a fact about that person or thing, not about this page" | Statement line (`subject` + a declared relation or key) | both |
 | "This happened on / is about a day" | `@@2026-11-20` in the text | both |
-| "Come back to this" | `follow-up` on the page (or on the line, HTML) | page: both |
+| "Come back to this" | `follow-up` on the page or on the line | both |
 | "Someone must do this" | Task with `@owner`, `from:@`, `due:@@` | both |
 | "Show everything like this" | Saved query, pattern query or chart — never a typed-out list | HTML marker or Markdown fence |
 | "How the pieces fit together" | Whiteboard with nodes linked to their pages | both (embed) |
@@ -143,7 +145,9 @@ in a `.md` file: it is shown as text.
   `query_source` for the facts — `pages` (one row per page, a column per
   declared key: "every ADR with its status and date"), `tasks`, `follow_ups`,
   `vault_health`, `insights`; `run_graph_query` for "which decisions touch
-  the auth service".
+  the auth service"; `list_backlinks`, `graph_neighbors`, `shortest_path`
+  and `mentions_of` for how pages and names connect; `get_outline` before
+  reading a long page.
 - **Closed**: read the files; `docgraph query "SELECT … FROM pages …" <vault>`
   (§5) answers the same questions from a temporary index.
 - A review answers, in the user's words: what is decided and current, what
@@ -191,26 +195,45 @@ How to check:
 - **Closed**: run the app's headless checker yourself and fix what it
   reports, then apply the six points by reading your own files. The app
   binary is the checker (macOS: `/Applications/DocGraph.app/Contents/MacOS/DocGraph`,
-  shortened to `docgraph` below). It reads the folder and writes nothing.
-  `docgraph --help` prints the four forms; **any other invocation starts
+  shortened to `docgraph` below). It reads the folder and writes nothing,
+  except `convert`.
+  `docgraph --help` prints the forms; **any other invocation starts
   the app**, so never run it bare or with a flag you are unsure of.
-  An app older than 0.2.5 has no checker (`docgraph --help` starts the
-  app): then skip these commands and apply the six points by reading your
-  own files, and say so in the report. Query
+  Test for the checker with `docgraph --help`, never by version number: if
+  it lists `lint`, `query` and `schema`, the checker is there; if it starts
+  the app, it is not. Then skip these commands, apply the six points by
+  reading your own files, and say so in the report. `docgraph --version`
+  prints the version for the report. Query
   output prints columns in the source's order with their shown names, not
   the SELECT's order.
   - `docgraph lint <vault> [--json]` — broken links, bad or missing sidecar
     JSON, markers and fences naming nothing, undeclared types, missing
     required keys, bad choices, board links to nothing. Exit code 1 on an
-    error; orphans and duplicate titles are warnings (a session log reached
-    only by a query is always an orphan: expected).
+    error; orphans and duplicate titles are warnings. A page reached only by
+    a query (a session log) is an orphan unless its type says
+    `"orphan_ok": true` in `ontology.json`: set that rather than ignore it. `CLAUDE.md`,
+    `CLAUDE.local.md`, `AGENTS.md` and `GEMINI.md` are agent files, not
+    notes: never orphans and not in `pages` or the graph, though their links
+    still count as a way in.
   - `docgraph query "SELECT … FROM <table or source> …" <vault> [--json]`, or
     `docgraph query <saved-query-id> <vault>` — one query over a temporary
     index, so you see a dashboard query's rows before you put it on a page.
-    The checker has no entity kinds and no insights (both come from the app's
-    own passes): `people` reports every name as a person, `insights` is empty.
+    It prints one page (20 rows unless the query sets a limit, at most 50)
+    and says `50 of 83 rows` when the page cut it short; add `--all` for
+    every row, as when you count. A `LIMIT` sets the page size, as in the
+    app, so `--all` goes past it.
+    The checker resolves names as the app does: in `people`, `person` is the
+    resolved name (case folded, page `aliases`, your merges) and `kind` its
+    kind, while `name` is the spelling as written. Count who is mentioned with
+    `GROUP BY person`, never `name`. It has no insights (they come from the
+    app's own pass): `insights` is empty.
   - `docgraph schema [type] <vault>` — the JSON Schema of a type's page
     properties.
+  - `docgraph convert <file|folder> <vault> [--dry-run]` — Markdown notes to
+    HTML pages, exactly as the app's Convert to HTML page…: links to them
+    are rewritten, their page properties follow, each `.md` goes to the
+    Trash. Run `--dry-run` first. It refuses while the app has the vault
+    open; then use the `convert_to_html` tool.
 
 End your reply with a short **connect report**:
 

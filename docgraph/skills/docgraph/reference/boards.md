@@ -96,10 +96,11 @@ note: `append_to_file` on a note with a link to the `.wb` path.
 If no `mcp__docgraph__*` tool is available, stop and tell the user, in three
 lines:
 
-1. In DocGraph: **Settings → AI → MCP → Enable**, then **Copy** the token.
-2. `export DOCGRAPH_MCP_TOKEN="<token>"` in the shell profile (the plugin's
-   server config reads that variable), then restart Claude Code.
-3. Alternatively register the server directly:
+1. Open DocGraph and turn the MCP server on in **Settings → Connections →
+   Agents & MCP** (the app writes the token to `~/.docgraph/mcp-token`).
+2. Run `/mcp` in Claude Code and reconnect `docgraph`: the plugin reads the
+   token file on every connect, so nothing needs exporting.
+3. On Windows, or without the plugin, register the server directly:
    `claude mcp add --scope user --transport http docgraph http://127.0.0.1:8765/ --header "Authorization: Bearer <token>"`
 
 If a call fails with "No vault is open", ask the user to open a vault in

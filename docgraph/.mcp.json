@@ -3,9 +3,7 @@
     "docgraph": {
       "type": "http",
       "url": "http://127.0.0.1:8765/",
-      "headers": {
-        "Authorization": "Bearer ${DOCGRAPH_MCP_TOKEN}"
-      }
+      "headersHelper": "${CLAUDE_PLUGIN_ROOT}/bin/docgraph-mcp-headers"
     }
   }
 }

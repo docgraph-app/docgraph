@@ -55,7 +55,8 @@ without rewriting any of them.**
    page's path** (`properties.md`), since you may not edit the text to add
    a typed link: "Supersedes ADR 3" / "Superseded by 0012" → `supersedes`
    on the newer page; "Builds on", "Depends on", "Extends" → `depends-on`;
-   "Amends", "Relates to", "See also" → `related`; "Context: ADR 11" → nothing.
+   "Amends", "Amended by" → `amends` on the amending page; "Relates to",
+   "See also" → `related`; "Context: ADR 11" → nothing.
    Only a whole document counts ("the X section of ADR 48" is prose). A
    target that no longer exists is listed in the report, not written.
    Duplicate numbers are typed as they are and listed. Plus

@@ -35,11 +35,26 @@ which relations a link can have and what a name can be. It is what turns
 |---|---|---|---|
 | `parent` | `child` | this page is part of / belongs under that one | chains: part of a part is part of the whole |
 | `depends-on` | `required-by` | this needs that | chains |
+| `blocks` | `blocked-by` | this holds that up (it cannot move until this is done) | chains; a to-do waiting on an open one shows "blocked by …" |
+| `next` | `previous` | that is the step right after this one | does not chain; a loop is listed in Problems; a sequence numbers its steps |
 | `supersedes` | `superseded-by` | this replaces that | pages still linking to the old one are flagged |
 | `source` | `cited-by` | this is based on / cites that | |
+| `amends` | `amended-by` | this changes part of that, which stays in force | does not chain; with `supersedes`, a pair it links is never reported as a contradiction |
 | `related` | `related` | see also | both ways |
 | `contradicts` | `contradicts` | these disagree | both ways; listed in Problems |
 | `broader` | `narrower` | between `concept` pages only | chains |
+
+**Lines, not only notes.** Any relation can point at one line of a note
+(`notes/plan.md#^ship`, `plan.html#ship`) and can be stated BY a line: a
+to-do's or a line's property (`{blocked-by=spec.md#^api}`,
+`data-docgraph-p-next="plan.html#deploy"`), or a typed link inside a to-do,
+list item or heading. A typed link in a plain paragraph is the note's. Two
+lines of one note can relate (a runbook's steps); that never makes the note
+relate to itself. A relation value may list several targets:
+`blocked-by: a.md#^x, b.md`. Give the line an id first — ` ^id` at the end
+of a Markdown line, `id="…"` on the HTML element (DocGraph does it when a
+person picks a line); never invent a `#@…` address. `relates-to` is read as
+`related`, `prev` as `previous`; write the real names.
 
 `about` (this page is about that concept) is **not** a link relation and is
 refused as a `rel`. It is inferred: once a tag has a `concept` page, every
@@ -84,8 +99,11 @@ Ask "if the other page changed, what would happen to this one?"
 
 | Answer | Relation |
 |---|---|
-| This one may be wrong or blocked | `depends-on` |
+| This one may be wrong without it | `depends-on` |
+| This one cannot move until it is done | `blocked-by` (or `blocks`, written on the other one) |
+| It is the step right after this one | `next` |
 | This one took its place | `supersedes` |
+| This one changes part of it, the rest still stands | `amends` |
 | This one is a piece of it | `parent` (written on the piece, pointing at the whole) |
 | This one quotes or builds on it | `source` |
 | They say opposite things | `contradicts` |

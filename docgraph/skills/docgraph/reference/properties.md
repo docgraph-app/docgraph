@@ -5,8 +5,8 @@ Three levels. Pick the lowest one that is true.
 | Level | Says something about | Where it is stored | Format |
 |---|---|---|---|
 | Page property | the whole page | `.docgraph/properties.json` | both |
-| Line property | one paragraph, heading, list item or todo | on that element in the page | HTML only |
-| Statement | a person or thing named on a line | on that line, with `subject` | HTML only |
+| Line property | one paragraph, heading, list item or todo | on that line in the page | both |
+| Statement | a person or thing named on a line | on that line, with `subject` | both |
 
 ## Page properties
 
@@ -62,9 +62,9 @@ Rules:
 - When a page is renamed or moved inside DocGraph its entry follows. Renamed
   in the shell, the entry is orphaned: fix the key yourself.
 
-## Line properties (HTML only)
+## Line properties
 
-A property on one element, written as `data-docgraph-p-<key>="value"`:
+In HTML, a property on one element, written as `data-docgraph-p-<key>="value"`:
 
 ```html
 <p data-docgraph-p-status="blocked" data-docgraph-p-owner="paige">Keep the old wiki read-only, or switch it off?</p>
@@ -84,11 +84,19 @@ Built-in keys:
 | `follow-up` | a date, or `yes` |
 | `follow-up-with` | a name |
 | `estimate` | a number |
-| `blocked-by`, `depends-on` | a vault path to a note |
+| `blocked-by`, `blocks`, `depends-on`, `next`, `previous` | a vault path to a note, or to one of its lines (`notes/spec.md#^api`, `plan.html#ship`); several, comma-separated |
 | `source` | a web address or a vault path |
 
-- Use them on paragraphs, headings, quotes, list items and todos. Do not put
-  them on table, chart, query, board or embed markers.
+- They are read on a **top-level block** (a paragraph, a heading, a quote, a
+  whole `<ul>` or `<ol>`), on a **todo** (`<li data-docgraph-task>`), and on
+  a **list item**: a plain `<li>` whose own tag carries one, in a list that
+  is a top-level block (at any depth inside it). An outline of ideas, risks
+  or questions with a status per item is written that way, and each item is
+  its own row (type `list-item`) in the `blocks` and `follow_ups` sources.
+  A list inside a quote, callout or `<div>`, a table cell and a `<span>` are
+  **not** read; Problems and `docgraph lint` report them as
+  `unread_property`. Do not put them on table, chart, query, board or embed
+  markers.
 - One value per key per line.
 - On a todo, the owner and dates are **tokens in the text** (`@name`,
   `from:@name`, `due:@@`, `start:@@`): `assignee`, `assigned-by`, `due` and
@@ -101,10 +109,52 @@ Built-in keys:
 - A status board or a "blocked items" list is a query over the `blocks`
   source (`tables-queries-charts.md`).
 
-**Markdown has no line properties.** If a document needs them, make it an
-HTML page.
+### In Markdown: a `{key=value}` block at the end of the line
 
-## Statements (HTML only)
+The same properties, written at the end of the line they belong to:
+
+```markdown
+Keep the old wiki read-only, or switch it off? {status=blocked owner=paige}
+
+- [ ] Rotate the signing keys @sam due:@@2026-11-20 {priority=high estimate=2}
+- An open question about retention {status=open follow-up=2026-11-20}
+
+## Pricing model {status=draft owner=heba} ^pricing
+```
+
+- A space before `{`, one or more `key=value` pairs separated by spaces, then
+  `}`. It ends the line; only an optional ` ^id` may follow it.
+- A value is a bare word (no spaces, `{`, `}` or `"`) or a `"quoted string"`
+  in which `\"` and `\\` are the only escapes. An empty value is `key=""`.
+  A list is one quoted value: `project="Apollo, Hermes"`. A value is never
+  Markdown: `source=https://example.com/a_b` stays as written.
+- It is read on a top-level paragraph (on its last line when wrapped), a
+  heading, an item of a top-level list (its own first line, any depth), and
+  the last line of a top-level quote or callout. A table, a fenced block
+  (Mermaid and math too) or a whole list takes it on **a line of its own
+  after it, after a blank line**:
+
+  ```markdown
+  | Plan | Price |
+  |---|---|
+  | Pro | 12 |
+
+  {status=draft owner=heba}
+  ```
+
+  Without the blank line, CommonMark reads the line as a table row, or as
+  part of the list's last item.
+- One bad pair, a `rel` key, or a `{…}` anywhere else (inside code, a table
+  cell, the middle of a line) leaves the whole block as text, and Problems
+  and `docgraph lint` report it as `unread_property`.
+- On a todo the owner and dates stay tokens in the text, as in HTML; every
+  other key goes in the block.
+- DocGraph hides the block on the page and shows chips, and its editor
+  keeps the block at the end of the line when the text is edited. Only a
+  Markdown note that holds at least one such block is read block by block
+  (its lines appear in the `blocks` and `follow_ups` sources).
+
+## Statements
 
 A typed link or page property is a fact about **its page**. A statement is a
 fact about **someone or something else**, on one line:
@@ -132,8 +182,11 @@ fact about **someone or something else**, on one line:
   leads a project, which vendor a system uses. Do not use them for ordinary
   prose.
 
-In Markdown, state facts about the page with page properties and `{rel=…}`
-links; facts about other things need an HTML page.
+In Markdown, the same line ends in a block:
+
+```markdown
+@omar now leads @Atlas. {subject=omar leads=Atlas}
+```
 
 ## Which level?
 

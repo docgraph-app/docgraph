@@ -1,0 +1,30 @@
+#!/bin/sh
+# DocGraph MCP: print the Authorization header Claude Code sends to the app.
+#
+# Claude Code runs this as the plugin's `headersHelper` on every connect and
+# again after a 401/403, and uses the JSON object on stdout as headers
+# (ADR 0240 D6). The token comes from, in order:
+#   1. $DOCGRAPH_MCP_TOKEN, if set and not empty (the old manual setup);
+#   2. $DOCGRAPH_DATA_DIR/mcp-token, else ~/.docgraph/mcp-token, the file the
+#      app writes when the MCP server is switched on.
+# Nothing but the JSON goes to stdout; problems go to stderr with exit 1.
+
+token="${DOCGRAPH_MCP_TOKEN:-}"
+if [ -z "$token" ]; then
+  file="${DOCGRAPH_DATA_DIR:-$HOME/.docgraph}/mcp-token"
+  if [ ! -r "$file" ]; then
+    echo "DocGraph MCP: no token. Open DocGraph and switch on the MCP server in Settings -> Connections -> Agents & MCP." >&2
+    exit 1
+  fi
+  token=$(tr -d ' \t\r\n' < "$file")
+fi
+token=$(printf '%s' "$token" | tr -d ' \t\r\n')
+
+case "$token" in
+  "" | *[!A-Za-z0-9_-]*)
+    echo "DocGraph MCP: the token is empty or has characters a DocGraph token never has. Copy it again from Settings -> Connections -> Agents & MCP." >&2
+    exit 1
+    ;;
+esac
+
+printf '{"Authorization":"Bearer %s"}\n' "$token"

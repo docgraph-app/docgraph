@@ -40,13 +40,17 @@ This decision [[0003 Session storage]]{rel=supersedes} and
 Two at once: [[Notes]]{rel="source related"}.
 ```
 
-Markdown front matter — for relations of the whole note. The value must
-contain wikilinks:
+Markdown front matter — for relations of the whole note. The value holds
+wikilinks, a path to a file DocGraph opens (relative to the note, or
+vault-absolute with a leading `/`), or a Markdown link. A bare word
+(`depends-on: Auth`) is read as text, not a link:
 
 ```markdown
 ---
 depends-on: [[Auth service]]
 parent: ["[[Roadmap]]", "[[Q4 goals]]"]
+related: [../adr/0008-layout.md, "/docs/setup.md"]
+supersedes: "[ADR 1](0001-x.md)"
 ---
 ```
 
@@ -110,6 +114,11 @@ Mentions panel, the name's own page, hover cards and the `people` and
   `"type": "service", "service": "crawler"`. Declare the kind as a note
   type too, so the page's type is part of the vocabulary. Everything mentioning the name then collects there, and
   the mention opens that page.
+- At most 100 mentions **of one name** are indexed per page (2,000 in all);
+  a name written after a frequent one is still indexed. A page past a limit
+  gets an `index_limit` warning in Problems and `docgraph lint`, naming the
+  counts. On a long register, a repeated "who" (the author of every row)
+  reads better as a line property than as `@` on each row.
 - Before introducing a name, check what exists: `list_people`, or search the
   vault for `@`. Two spellings of one person split their history.
 
@@ -155,5 +164,7 @@ Other names a page answers to (so `[[Plan B]]` finds it):
 ## What front matter does in Markdown
 
 Only these keys are read: `tags`, `aliases`, `dir`, `lang`, `ai`, `sticky`,
-and keys named after a relation whose values hold wikilinks. **Anything else is ignored**: `type:`,
+and keys named after a relation (or its reverse name, such as
+`superseded-by`) whose values hold wikilinks, paths or Markdown links.
+**Anything else is ignored**: `type:`,
 `status:` and `owner:` in front matter do nothing. Use page properties.

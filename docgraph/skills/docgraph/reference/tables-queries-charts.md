@@ -118,7 +118,7 @@ A file with an operator it does not know fails to load as a whole.
 | `pages` | note | the `files` columns plus `type`, `types`, `page_date` and **one column per key the ontology declares** (`status`, `owner`, `start`, …): a page's properties side by side |
 | `properties` | page property | `key`, `value`, `type`, `types`, `page_date`, `path`, `note` |
 | `links` | link | `from`, `to`, `rel`, `kind` |
-| `people` | `@mention` occurrence | `name`, `kind`, `line`, `path` |
+| `people` | `@mention` occurrence | `person` (resolved: group by this), `name` (as written), `kind`, `with`, `line`, `path` |
 | `entities` | name | `name`, `kind`, `mentions`, `notes`, `page` (no `note` column) |
 | `tags` | tag on a note | `tag`, `path` |
 | `blocks` | line of an HTML page, per property | `text`, `key`, `value`, `type`, `section`, `path` |

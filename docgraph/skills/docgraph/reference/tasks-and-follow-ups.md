@@ -51,7 +51,7 @@ HTML — a list item with `data-docgraph-task` (`"0"` open, `"1"` done):
   For the same reason, naming a service or vendor in a task (`@mailroom`) is
   safe: it is a mention, not an owner.
 
-### More on a task — HTML only
+### More on a task
 
 `status`, `priority`, `estimate`, `blocked-by`, `depends-on` and `follow-up`
 are line properties on the `<li>` (`properties.md`):
@@ -61,9 +61,13 @@ are line properties on the `<li>` (`properties.md`):
     data-docgraph-p-blocked-by="ADRs/0007 Token rotation.html">Switch the gateway to the new keys @sam due:@@2026-11-27</li>
 ```
 
-A Markdown task cannot carry these, and cannot be marked cancelled: delete
-it, or tick it and say why in its text. Work that needs a status lives on an
-HTML page.
+In Markdown they go in the block at the end of the task's line:
+
+```markdown
+- [ ] Switch the gateway to the new keys @sam due:@@2026-11-27 {status=blocked blocked-by="ADRs/0007 Token rotation.md"}
+```
+
+Ticking a todo (in either format) records `completed`; do not write it.
 
 ### Tools (open)
 
@@ -104,10 +108,14 @@ Open: `set_property` with key `follow-up`.
 
 Anything else is refused.
 
-### On a line or a todo (HTML only)
+### On a line or a todo
 
 ```html
 <p data-docgraph-p-follow-up="2026-11-15" data-docgraph-p-follow-up-with="lena">Waiting on legal for the retention wording.</p>
+```
+
+```markdown
+Waiting on legal for the retention wording. {follow-up=2026-11-15 follow-up-with=lena}
 ```
 
 ### Where they show
